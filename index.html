@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generador mocho empresa ACME S.A y asociados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0e1114;
@@ -34,16 +37,34 @@
     text-align: center;
     box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   }
-  h1 {
-    font-size: 1.8rem;
-    margin: 0 0 10px;
-    color: var(--brass);
-    font-weight: 700;
+  .acme-title {
+    font-family: 'Acme', sans-serif;
+    font-size: 2.8rem;
+    margin: 0 0 5px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 
+      3px 3px 0 #000,
+      -1px -1px 0 #000,
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+      1px 1px 0 #000;
+    line-height: 1.1;
+    transform: rotate(-1deg);
   }
-  .subtitle {
-    color: #aaa;
-    margin-bottom: 30px;
-    font-size: 0.95rem;
+  .acme-sub {
+    font-family: 'Acme', sans-serif;
+    font-size: 1.1rem;
+    color: var(--brass);
+    margin: 0 0 20px;
+    letter-spacing: 1px;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin: 0 0 25px;
+    color: var(--paper);
+    font-weight: 600;
   }
   .buttons {
     display: flex;
@@ -111,8 +132,9 @@
 </head>
 <body>
   <div class="container">
+    <div class="acme-title">ACME</div>
+    <div class="acme-sub">S.A y asociados</div>
     <h1>Generador mocho</h1>
-    <div class="subtitle">empresa ACME S.A y asociados</div>
     <div class="buttons">
       <button id="generar">Generar</button>
       <button id="copiar" class="secondary">Copiar</button>
