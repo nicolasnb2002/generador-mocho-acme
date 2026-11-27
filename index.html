@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador mocho empresa ACME S.A y asociados</title>
+<style>
+  :root {
+    --ink: #0e1114;
+    --paper: #efe8d8;
+    --brass: #d4a24a;
+    --accent: #3e9e88;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0e1114 0%, #1a1f26 100%);
+    color: var(--paper);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212,162,74,0.3);
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  h1 {
+    font-size: 1.8rem;
+    margin: 0 0 10px;
+    color: var(--brass);
+    font-weight: 700;
+  }
+  .subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+  }
+  .buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--brass);
+    color: var(--ink);
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212,162,74,0.4);
+  }
+  button.secondary {
+    background: transparent;
+    color: var(--brass);
+    border: 2px solid var(--brass);
+  }
+  #numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+  }
+  .number-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid rgba(212,162,74,0.2);
+    transition: transform 0.2s;
+  }
+  .number-card:hover {
+    transform: scale(1.03);
+    border-color: var(--brass);
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Generador mocho</h1>
+    <div class="subtitle">empresa ACME S.A y asociados</div>
+    <div class="buttons">
+      <button id="generar">Generar</button>
+      <button id="copiar" class="secondary">Copiar</button>
+    </div>
+    <div id="numbers"></div>
+  </div>
+  <div id="toast" class="toast">¡Copiado al portapapeles!</div>
+
+  <script>
+    const generarBtn = document.getElementById('generar');
+    const copiarBtn = document.getElementById('copiar');
+    const numbersDiv = document.getElementById('numbers');
+    const toast = document.getElementById('toast');
+    let currentNumbers = [];
+
+    function generateNumber() {
+      const random = Math.floor(Math.random() * 100000000).toString().padStart(8, '0');
+      return '11' + random;
+    }
+
+    function generateUniqueNumbers(count) {
+      const set = new Set();
+      while (set.size < count) {
+        set.add(generateNumber());
+      }
+      return Array.from(set);
+    }
+
+    generarBtn.addEventListener('click', () => {
+      currentNumbers = generateUniqueNumbers(8);
+      numbersDiv.innerHTML = currentNumbers.map(num =>
+        `<div class="number-card">${num}</div>`
+      ).join('');
+    });
+
+    copiarBtn.addEventListener('click', async () => {
+      if (currentNumbers.length === 0) {
+        alert('Primero genera los números');
+        return;
+      }
+      const text = currentNumbers.join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      } catch (err) {
+        alert('Error al copiar');
+      }
+    });
+  </script>
+</body>
+</html>
