@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Dynamite body -->
+  <rect x="10" y="4" width="12" height="22" rx="3" fill="#e74c3c"/>
+  <!-- Black bands -->
+  <rect x="10" y="8" width="12" height="3" fill="#2c3e50"/>
+  <rect x="10" y="14" width="12" height="3" fill="#2c3e50"/>
+  <rect x="10" y="20" width="12" height="3" fill="#2c3e50"/>
+  <!-- Fuse -->
+  <path d="M16 4 Q18 0 20 2" stroke="#f39c12" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Spark -->
+  <circle cx="21" cy="1" r="1.5" fill="#f1c40f"/>
+  <circle cx="22.5" cy="0" r="1" fill="#e67e22"/>
+</svg>
